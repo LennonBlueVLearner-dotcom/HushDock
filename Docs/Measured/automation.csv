@@ -1,0 +1,5 @@
+test,state,errors,warnings
+HushDock.PortEcho.BlueprintContract,Success,0,0
+HushDock.PortEcho.Investigation,Success,0,0
+HushDock.ShadeWatch.ConeAndRange,Success,0,0
+HushDock.ShadeWatch.TimeIntegration,Success,0,0

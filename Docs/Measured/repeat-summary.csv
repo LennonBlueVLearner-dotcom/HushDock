@@ -1,0 +1,11 @@
+operation,launches,iterations,p50_low_us,p50_median_us,p50_high_us,p95_median_us,p99_median_us
+echo_one,7,2000,2.0,2.1,2.4,2.2,2.3
+echo_32_single,7,350,65.1,65.7,66.7,70.5,95.4
+echo_32_batch,7,800,5.8,5.9,7.7,6.1,6.7
+echo_112g_32ears,7,240,172.4,173.2,202.0,180.4,229.0
+echo_112g_32ears_center,7,300,51.7,52.8,55.8,55.5,58.1
+shade_1_cold,7,2000,2.2,2.2,2.3,2.3,2.4
+shade_16_cold,7,600,34.9,35.1,36.5,37.5,60.4
+shade_16_shared,7,600,19.2,19.3,19.9,20.1,24.3
+shade_64lamps_16_cold,7,300,145.1,146.7,171.7,153.2,201.9
+shade_64lamps_16_shared,7,300,26.2,26.2,26.4,28.0,34.2

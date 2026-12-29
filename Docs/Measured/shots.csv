@@ -1,0 +1,14 @@
+name,gate,loss,visible,light,evidence,heard,active_evidence
+mission,None,0.000,0.000,0.000,0.000,0,0.000
+door_open,D07,36.682,0.000,0.000,0.000,1,0.000
+door_detour,East,49.228,0.000,0.000,0.000,1,0.000
+door_sealed,None,0.000,0.000,0.000,0.000,0,0.000
+door_baseline,None,34.882,0.000,0.000,0.000,1,0.000
+cover_lit,None,0.000,0.520,1.000,0.403,0,0.403
+cover_low,None,0.000,0.000,0.000,0.000,0,0.000
+cover_dark,None,0.000,0.520,0.032,0.034,0,0.034
+cover_baseline,None,0.000,0.520,1.000,0.403,0,0.000
+close,None,0.000,0.000,0.000,0.000,0,0.000
+harbor,None,0.000,0.000,0.000,0.000,0,0.000
+cover_clear,None,0.000,1.000,0.938,0.794,0,0.794
+door_leak,D07,49.882,0.000,0.000,0.000,1,0.000
