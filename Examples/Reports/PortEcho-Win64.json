@@ -1,0 +1,7 @@
+{
+  "archive": "PortEcho-Ready-UE5.9-Win64.zip",
+  "sha256": "11b93f9eebcace7bd42a7f5acd11f784c64018d532d486ba6ac81c07978b5bae",
+  "module": "PortEcho",
+  "mode": "Win64",
+  "maps": 4
+}

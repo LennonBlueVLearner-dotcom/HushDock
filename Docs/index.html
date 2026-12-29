@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>静港 · 关门、藏身与警觉</title>
+  <link rel="stylesheet" href="dock.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="wordmark" href="#intro" aria-label="静港首页">
+      <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <path d="M4 3v24M11 3v10h8V3M11 27V17h8v10M26 3v24" stroke="currentColor" stroke-width="3.5"/>
+      </svg>HUSH DOCK <span>07</span>
+    </a>
+    <nav><a href="#stage">看实机</a><a href="#listen">看混音</a><a href="#checks">查实测</a><a href="#kits">用蓝图</a></nav>
+  </header>
+
+  <main id="intro">
+    <div class="headline">
+      <div>
+        <div class="eyebrow">UNREAL ENGINE 5.9　 /　 GAMEPLAY LAB</div>
+        <h1>静港<span>潜行实验</span></h1>
+      </div>
+      <p>关上门，守卫会去哪里找你？<br>藏到箱子后面，露出的肩膀会不会出卖你？</p>
+    </div>
+
+    <section id="stage" aria-label="关卡实录">
+      <div class="rail" id="modes" role="group" aria-label="演示类型">
+        <button data-mode="movie" aria-pressed="true"><i>01</i>实机演示</button>
+        <button data-mode="door" aria-pressed="false"><i>02</i>门与绕行</button>
+        <button data-mode="cover" aria-pressed="false"><i>03</i>掩体与灯光</button>
+      </div>
+      <div class="display">
+        <div class="media">
+          <video controls playsinline preload="metadata" poster="Frames/mission.png" src="HushDock.mp4" id="movie" aria-label="20 秒无声实机录像">
+            <a href="HushDock.mp4">直接播放 MP4</a>
+          </video>
+          <div id="still" hidden>
+            <div class="stack" id="stack">
+              <img id="frame" src="Frames/door_detour.png" alt="">
+              <img id="reference" src="Frames/door_open.png" alt="" hidden>
+              <div id="split" aria-hidden="true" hidden></div>
+            </div>
+            <div id="wipe" hidden>
+              <span id="from"></span><input id="divider" aria-label="左右拖动分界线" type="range" value="50" min="0" max="100">
+              <span id="to"></span>
+            </div>
+          </div>
+          <div class="media-info">
+            <span id="foot">UE 实时场景录制　 /　 1080p　·　20 秒　·　无声</span>
+            <a id="original" href="HushDock.mp4" target="_blank" rel="noopener">打开原片 ↗</a>
+          </div>
+        </div>
+        <aside id="notes">
+          <div class="eyebrow" id="product">FREIGHT TERMINAL　 /　 07</div>
+          <h2 id="title">从西侧潜入</h2>
+          <p id="explain" aria-live="polite">取得东侧的数据匣，抵达东南角的撤离台。可以扔出诱饵让巡逻机离开，或从北侧连廊绕行。</p>
+          <div id="picks" role="group" aria-label="实验状态"></div>
+          <dl id="numbers"></dl>
+          <label id="compare" hidden><input type="checkbox" id="toggle"> <span>左右对照</span></label>
+          <p id="hint" class="small"></p>
+        </aside>
+      </div>
+      <noscript>离线交互需要启用浏览器脚本。也可以直接看上方视频或在 Frames 目录查看截图。</noscript>
+    </section>
+    <section id="listen" class="pair">
+      <div>
+        <div class="eyebrow">AUDIO　 /　 MASTER SUBMIX</div>
+        <h2>门缝滤掉了多少高频？</h2>
+        <p>五组数据来自 UE 主混音，每段 0.82 秒。第四段静音，最后一段很轻。可按<a href="测试与复现.md">复现步骤</a>在本地生成录音，再选取文件试听。录音含白噪声，请先调低音量。</p>
+        <label class="small">选择本地 mixer-ab.wav <input id="mixFile" type="file" accept=".wav,audio/wav"></label>
+        <p class="small" id="mixStatus" role="status"></p>
+        <audio id="mix" hidden controls preload="metadata" aria-label="五个声学条件的白噪声对照"></audio>
+        <p class="small">为了隔离门缝滤波，录音把听点移到门边，关闭了两条旁路。绕行段再开放连廊。这里的距离和上方整关实验不同。</p>
+      </div>
+      <div>
+        <div class="meter-title">
+          <span>声学条件</span><span>较响一侧 RMS</span><span>3 kHz 以上能量</span>
+        </div>
+        <div id="clips" aria-label="五组实测值，选择录音后可点击试听"></div>
+        <a class="link" href="Measured/mixer.csv">看各声道原始数值 ↗</a>
+      </div>
+    </section>
+
+    <section id="checks" class="pair">
+      <div>
+        <div class="eyebrow" id="profile">WIN64　 /　 DEVELOPMENT</div>
+        <h2>多名守卫同时感知</h2>
+        <p>听觉批量查询复用一次寻路。视觉检测为每双眼睛判断遮挡，同一帧中只给同一身体部位算一次光照。</p>
+        <p class="small" id="totals"></p>
+        <div class="rowlinks"><a href="Measured/checks.csv">功能记录 ↗</a><a href="Measured/timings.csv">单次耗时 ↗</a><a href="性能复测.md">七次复测 ↗</a><a href="测试与复现.md">测量方法 ↗</a></div>
+      </div>
+      <div class="tablebox">
+        <table>
+          <caption>每组游戏线程调用的实测耗时，单位为毫秒</caption>
+          <thead><tr><th>场景</th><th>中位数</th><th>P95</th></tr></thead>
+          <tbody id="times"></tbody>
+        </table>
+        <p class="small">同机微基准，未计入渲染、混音与行为树。数据受系统负载影响。</p>
+      </div>
+    </section>
+    <section id="kits" class="pair" aria-label="独立蓝图示例">
+      <article>
+        <div class="eyebrow">BP_PortEchoDoor　 /　 04 MAPS</div>
+        <h2>在空白工程里听一次脚步</h2>
+        <a class="kit-photo" href="../Examples/Frames/PE_Open.png" target="_blank" rel="noopener">
+          <img loading="lazy" width="1280" height="720" src="../Examples/Frames/PE_Open.png" alt="声音从左侧经门传入，青色球体落在门的右侧">
+        </a>
+        <p>小实验的声源距门 4 米。全开时收到 34 dB，线框球在门内 85 厘米处。普通关闭后，阈值 28 的听者没有收到事件，阈值调至 0 后可收到 4 dB。完全密封就没有这条路径了。</p>
+        <div class="rowlinks"><a href="../Examples/PortEcho.md">蓝图接线 ↗</a><a href="../Examples/Frames/PE_Sealed.png">看密封状态 ↗</a><a href="../Examples/Reports/PortEcho.csv">查看读数 ↗</a></div>
+      </article>
+      <article>
+        <div class="eyebrow">BP_ShadeWatchPost　 /　 06 MAPS</div>
+        <h2>让守卫看到头肩，再转身</h2>
+        <a class="kit-photo" href="../Examples/Frames/SW_Cover.png" target="_blank" rel="noopener">
+          <img loading="lazy" width="1280" height="720" src="../Examples/Frames/SW_Cover.png" alt="五条射线中有两条被矮墙挡住，三条越过矮墙">
+        </a>
+        <p>蓝图小关采用独立的 8 米测试距离和 12% 阈值。60 Hz 下，无遮挡时第 67 帧发现，矮掩体后第 139 帧发现。另一张转身地图还会在转身 1.5 秒后发出丢失事件。</p>
+        <div class="rowlinks"><a href="../Examples/ShadeWatch.md">蓝图接线 ↗</a><a href="../Examples/Frames/SW_Crouch.png">看蹲姿状态 ↗</a><a href="../Examples/Reports/ShadeWatch.csv">查看读数 ↗</a></div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <div class="rowlinks"><a href="../README.md">操作指南</a><a href="../Plugins/PortEcho/README.md">接入 PortEcho</a><a href="../Plugins/ShadeWatch/README.md">接入 ShadeWatch</a><a href="../Examples/README.md">蓝图工程</a><a href="研究取舍.md">研究与选题</a></div>
+    <span>HUSH DOCK　 /　 07</span>
+  </footer>
+  <script src="Measured/results.js"></script>
+  <script src="dock.js"></script>
+</body>
+</html>

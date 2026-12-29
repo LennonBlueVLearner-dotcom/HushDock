@@ -1,0 +1,13 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Tools",
+    "Description": "Editor-only generator for portable HushDock sample Blueprints",
+    "Modules": [
+        { "Name": "DockKit", "Type": "Editor", "LoadingPhase": "Default" }
+    ],
+    "Plugins": [
+        { "Name": "PortEcho", "Enabled": true },
+        { "Name": "ShadeWatch", "Enabled": true }
+    ]
+}
